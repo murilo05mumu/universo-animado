@@ -1,0 +1,46 @@
+name: Publicar próximo Short
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "15 12 * * *"
+    - cron: "15 21 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: universo-animado-publisher
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Instalar FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+      - name: Renderizar e enviar
+        env:
+          YT_CLIENT_SECRET_JSON: ${{ secrets.YT_CLIENT_SECRET_JSON }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_PRIVACY_STATUS: ${{ vars.YT_PRIVACY_STATUS }}
+        run: python scripts/pipeline.py
+      - name: Registrar publicação
+        run: |
+          if [[ -n "$(git status --porcelain published.json)" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add published.json
+            git commit -m "chore: registrar Short publicado"
+            git push
+          fi

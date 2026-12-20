@@ -1,0 +1,22 @@
+[
+  {
+    "id": "demo-001",
+    "title": "Por que o céu é azul? #shorts",
+    "description": "Uma explicação rápida sobre a cor do céu. #shorts #curiosidades",
+    "scenes": [
+      {"text": "POR QUE O CÉU É AZUL?", "narration": "Você já se perguntou por que o céu parece azul durante o dia?"},
+      {"text": "A LUZ DO SOL", "narration": "A luz do Sol parece branca, mas é formada por várias cores."},
+      {"text": "O AR ESPALHA A LUZ", "narration": "As moléculas do ar espalham a luz azul com mais eficiência. Por isso, vemos o céu azulado."}
+    ]
+  },
+  {
+    "id": "demo-002",
+    "title": "O polvo tem três corações! #shorts",
+    "description": "Uma curiosidade sobre os polvos. #shorts #animais",
+    "scenes": [
+      {"text": "TRÊS CORAÇÕES!", "narration": "Você sabia que um polvo tem três corações?"},
+      {"text": "DOIS CORAÇÕES", "narration": "Dois corações bombeiam sangue para as brânquias, onde acontece a troca de gases."},
+      {"text": "UM PARA O CORPO", "narration": "O terceiro coração envia sangue para o resto do corpo. A natureza é cheia de surpresas!"}
+    ]
+  }
+]
